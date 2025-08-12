@@ -1,0 +1,12 @@
+version: "2"
+sql:
+  - engine: "mysql"                    # <-- mysql engine
+    schema: "schema.sql"
+    queries: "queries.sql"
+    gen:
+        go:                              # <-- generate Go code
+          out: "db"                     # <-- output directory
+          package: "db"                 # <-- package name
+          emit_json_tags: true           # <-- emit JSON tags in structs
+          emit_interface: false           # <-- do not emit interfaces
+          emit_prepared_queries: false    # <-- do not emit prepared queries
